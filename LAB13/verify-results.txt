@@ -1,0 +1,25 @@
+===== VERIFY LAB 4 - Diffie-Hellman va Socket =====
+Thoi gian: 2026-12-01T18:20:50.313252084
+[PASS] DH vi du nho: A = g^a mod p = 8 | A=8
+[PASS] DH vi du nho: B = g^b mod p = 19 | B=19
+[PASS] DH vi du nho: K = B^a mod p = A^b mod p = 2 | K Alice=2, K Bob=2
+[PASS] DH 2048: bi mat chung 256 byte | 256 byte
+[PASS] DH 2048: sharedSecret hai ben bang nhau
+[PASS] DH 2048: fingerprint hai ben bang nhau | fp=414DA1D8C765CECE
+[PASS] DH 2048: deriveDesKey hai ben bang nhau | DES=8CF9305D99471612
+[PASS] DES roundtrip "Hello DES Lab 4" | ban ma 32 ky tu Base64
+[PASS] DES sua 1 ky tu key HEX thi giai ma that bai | BadPaddingException: Given final block not properly padded. Such issues can arise if a bad key is used during decryption.
+[PASS] DES sua 1 ky tu ciphertext Base64 thi giai ma that bai | giai ma ra ban ro khac (khong nem ngoai le)
+[PASS] AES-GCM: khoa AES 16 byte hai ben DH bang nhau | khoa 16 byte
+[PASS] AES-GCM roundtrip "Xin chao Lab 4" (tieng Viet co dau) | ban ma 56 ky tu Base64
+[PASS] AES-GCM roundtrip "Hello AES Lab 4"
+[PASS] AES-GCM sua 1 ky tu ciphertext thi giai ma that bai | AEADBadTagException: Tag mismatch!
+[PASS] Socket loopback (cong 12345): van tay khoa AES hai ben bang nhau | client=B872D1702C485EAB, server=B872D1702C485EAB
+[PASS] Socket loopback: server nhan dung "Hello Server" | nhan duoc: [Hello Server, Xin chao Lab 4]
+[PASS] Socket loopback: server nhan dung "Xin chao Lab 4" | nhan duoc: [Hello Server, Xin chao Lab 4]
+[PASS] Socket loopback: ket noi lan 2 co van tay khoa moi (khac lan 1) | lan 1=B872D1702C485EAB, lan 2=EDCDB12889DDECEF
+[PASS] Socket loopback: ket noi lan 2 giai ma dung | nhan duoc: [Xin chao lan 2], van tay client=EDCDB12889DDECEF, server=EDCDB12889DDECEF
+[PASS] SQL Server Test Connection | Kết nối thành công: Microsoft SQL Server 16.00.4325 - database LAB4_DHSocket
+[PASS] SQL Server ghi lich su va doc lai (loadLatest 5 chua VerifyLab) | doc duoc 1 dong
+PASS: 21 / FAIL: 0
+Da ghi evidence: /home/hatch/workspace/lab13-record/verify-results.txt
