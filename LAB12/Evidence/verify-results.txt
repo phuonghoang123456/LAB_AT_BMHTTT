@@ -1,0 +1,22 @@
+===== VERIFY LAB 3 - Ma hoa khoa cong khai =====
+Thoi gian: 2026-12-01T11:24:15.754652309
+PASS - RSA-2048 gioi han ban ro | gioi han=190 byte (ky vong 190)
+PASS - RSA-2048 encrypt/decrypt HELLO RSA | tao khoa 1504 ms, ban ma 344 ky tu (ky vong 344)
+PASS - RSA-2048 OAEP ngau nhien (2 lan ma hoa khac nhau)
+PASS - RSA-2048 ban ro vuot gioi han bi tu choi | Bản rõ 191 byte vượt giới hạn 190 byte của RSA-2048. Văn bản dài hãy dùng RSA + AES (bài 3.4).
+PASS - RSA-3072 gioi han ban ro | gioi han=318 byte (ky vong 318)
+PASS - RSA-3072 encrypt/decrypt HELLO RSA | tao khoa 2521 ms, ban ma 512 ky tu (ky vong 512)
+PASS - RSA-3072 OAEP ngau nhien (2 lan ma hoa khac nhau)
+PASS - RSA-3072 ban ro vuot gioi han bi tu choi | Bản rõ 319 byte vượt giới hạn 318 byte của RSA-3072. Văn bản dài hãy dùng RSA + AES (bài 3.4).
+PASS - ECC encrypt/decrypt HELLO ECC | khoa cong khai 124 ky tu Base64, ban ma 192 ky tu
+PASS - ECC giai ma bang khoa sai that bai | AEADBadTagException: Tag mismatch
+PASS - ECC Save/Load Keys (nap lai cap khoa) giai ma dung
+PASS - Van ban dai dung cho kiem thu > 1000 ky tu | do dai=1124 ky tu
+PASS - RSA-AES encrypt/decrypt van ban dai | ban ma 2320 ky tu Base64
+PASS - RSA-AES sua 1 ky tu ban ma thi giai ma that bai | AEADBadTagException: Tag mismatch
+PASS - ECDSA ky THONG DIEP A va xac minh VALID | chu ky 96 ky tu Base64
+PASS - ECDSA sua thong diep thanh THONG DIEP B -> INVALID
+PASS - ECDSA doi khoa xac minh -> INVALID
+PASS - SQL Server Test Connection | Kết nối thành công: Microsoft SQL Server 16.00.4325 - database LAB3_MaHoaKhoaCongKhai
+PASS - SQL Server ghi lich su (8 dong moi) | truoc=8, sau=16
+PASS - SQL Server doc lai lich su (loadLDa ghi evidence: /home/hatch/workspace/AT-BMHTTT/LAB12/Evidence/verify-results.txt

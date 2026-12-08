@@ -1,0 +1,7 @@
+===== BAI 3.1 - RSA (OAEP, SHA-256) =====
+Nhap kich thuoc khoa (2048 hoac 3072): Da tao cap khoa RSA-2048 trong 1247 ms
+Khoa cong khai (Base64, 392 ky tu): MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKC...
+Gioi han ban ro: 190 byte
+Nhap ban ro: Ban ma (Base64, 344 ky tu): DydditIY9sfOyhlKU7HcFK9m6IW2OJ4UBxlguVKBxUW62pOJhmeFyXx00MTIGQbvqyKRmjoYQu0Loou1RZO8GwwveESyWbH402xcBaCu+bGv+H/6DXC9YXgUn+2PDmwbLwpULOe26EwFeWspRnGClsOvX01mnRRSxI7UtxHJbYUGKwGe6Es28zI2FX/392Cg1LL6rgiZiYaxGZaqbFmn5SMfGU50t7nW9uzCVreWXWxI06PycpVEeCel35nEDrcS4L+HnuRygO/BZaRtcIWSXFKXLDjx5bfRAW64BicdT7LQyRC9Cy0C3+mwntBhFWqSu1VAqiFTw7o+9FDxKFtxmQ==
+Giai ma: HELLO RSA
+Khoi phuc dung: true
