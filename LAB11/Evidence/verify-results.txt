@@ -1,0 +1,21 @@
+===== VERIFY LAB 2 - Ma hoa doi xung hien dai =====
+Thoi gian: 2026-12-01T04:20:18.859616558
+PASS - 2.1 DES round-trip Decrypt(Encrypt(x)) = x | ban ma 76 ky tu Base64
+PASS - 2.1 DES IV ngau nhien (2 lan Encrypt ra 2 ban ma khac nhau)
+PASS - 2.1 DES key sai do dai (4 ky tu) bi tu choi | Khóa DES phải đúng 8 byte (gõ 8 ký tự không dấu). Hiện có 4 byte.
+PASS - 2.2 TripleDES round-trip Decrypt(Encrypt(x)) = x | ban ma 76 ky tu Base64
+PASS - 2.2 TripleDES key 23 ky tu bi tu choi | Khóa DESede phải đúng 24 byte (gõ 24 ký tự không dấu). Hiện có 23 byte.
+PASS - 2.3 AES-GCM round-trip Decrypt(Encrypt(x)) = x | ban ma 116 ky tu Base64
+PASS - 2.3 AES-GCM sua 1 ky tu ciphertext thi giai ma that bai (GCM tag) | AEADBadTagException: Tag mismatch
+PASS - 2.4 RC4 Plaintext/Key -> BBF316E8D940AF0AD3 | ket qua=BBF316E8D940AF0AD3
+PASS - 2.4 RC4 decrypt dung
+PASS - 2.5 Twofish Generate IV ra 32 ky tu HEX | IV=A156B55EC15CC8164DD05A1C988B2C83
+PASS - 2.5 Twofish round-trip voi IV co dinh | ban ma 64 ky tu Base64
+PASS - 2.5 Twofish Save File roi Open File khoi phuc duoc IV + decrypt dung | tep=/tmp/twofish_ciphertext8631536537541659032.txt
+PASS - 2.6 AES-CTR round-trip
+PASS - 2.6 AES-CTR do dai ban ma (byte) = do dai ban ro (khong dem) | ban ma=41 byte, ban ro=41 byte
+PASS - 2.6 AES-CTR van ban dai dung cho kiem thu > 1000 ky tu | do dai=1060 ky tu
+PASS - 2.6 AES-CTR round-trip van ban dai
+PASS - 2.6 AES-CBC Python --self-test in SELF-TEST OK | SELF-TEST OK: 4 thông điệp mã hóa/giải mã đúng, sai khóa bị phát hiện.
+FAIL - SQL Server Test Connection | The TCP/IP connection to the host 127.0.0.1, port 1433 has failed. Error: "The driver received an unexpected pre-login response. Verify the connection properties and check that an instance of SQL Server is running on the host and accepting TCP/IP connections at the port. This driver can be used only with SQL Server 2005 or later.". ClientConnectionId:3b2406dc-c942-4a13-b815-d2406c8e2f39 (co the do sandbox chan ket noi JDBC truc tiep cua Java - xem README muc Han che)
+===== KET QUA: 17 PASS, 1 FAIL =====

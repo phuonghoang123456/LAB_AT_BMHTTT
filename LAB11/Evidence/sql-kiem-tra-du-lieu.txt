@@ -1,0 +1,35 @@
+Changed database context to 'LAB2_MaHoaHienDai'.
+database_name                                                                                                                    sql_server_name                                                                                                                 
+-------------------------------------------------------------------------------------------------------------------------------- --------------------------------------------------------------------------------------------------------------------------------
+LAB2_MaHoaHienDai                                                                                                                htch-runtime                                                                                                                    
+
+(1 rows affected)
+user_id     username                                 created_at                            
+----------- ---------------------------------------- --------------------------------------
+          1 sinhvien01                                                  2026-12-01 04:15:34
+
+(1 rows affected)
+history_id           created_at                             algorithm                                operation        app_username                             input_length output_length
+-------------------- -------------------------------------- ---------------------------------------- ---------------- ---------------------------------------- ------------ -------------
+                  14                    2026-12-01 04:15:39 AES-CTR                                  DECRYPT          NULL                                               56            33
+                  13                    2026-12-01 04:15:39 AES-CTR                                  ENCRYPT          NULL                                               33            56
+                  12                    2026-12-01 04:15:39 Twofish                                  DECRYPT          NULL                                               64            33
+                  11                    2026-12-01 04:15:39 Twofish                                  ENCRYPT          NULL                                               33            64
+                  10                    2026-12-01 04:15:38 RC4                                      DECRYPT          NULL                                               18             9
+                   9                    2026-12-01 04:15:38 RC4                                      ENCRYPT          NULL                                                9            18
+                   8                    2026-12-01 04:15:38 AES                                      DECRYPT          sinhvien01                                        116            33
+                   7                    2026-12-01 04:15:38 AES                                      ENCRYPT          sinhvien01                                         33           116
+                   6                    2026-12-01 04:15:38 TripleDES                                DECRYPT          NULL                                               76            33
+                   5                    2026-12-01 04:15:38 TripleDES                                ENCRYPT          NULL                                               33            76
+                   4                    2026-12-01 04:15:38 DES                                      DECRYPT          NULL                                               76            33
+                   3                    2026-12-01 04:15:38 DES                                      ENCRYPT          NULL                                               33            76
+                   2                    2026-12-01 04:15:38 AES                                      LOGIN            sinhvien01                                          0             0
+                   1                    2026-12-01 04:15:38 AES                                      REGISTER         sinhvien01                                          0             0
+
+(14 rows affected)
+so_dong_lich_su
+---------------
+             14
+
+(1 rows affected)
+
