@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>vn.edu.lab</groupId>
+    <artifactId>LAB2_MaHoaHienDai</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>17</maven.compiler.release>
+        <!-- Lớp chạy khi bấm Run Project (F6) -->
+        <exec.mainClass>week_02.frm_Menu</exec.mainClass>
+    </properties>
+
+    <dependencies>
+        <!-- Microsoft JDBC Driver - kết nối SQL Server -->
+        <dependency>
+            <groupId>com.microsoft.sqlserver</groupId>
+            <artifactId>mssql-jdbc</artifactId>
+            <version>12.8.1.jre11</version>
+        </dependency>
+        <!-- BouncyCastle - thuật toán Twofish, X.509 -->
+        <dependency>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bcprov-jdk18on</artifactId>
+            <version>1.78.1</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- ĐIỀU CHỈNH SO VỚI PDF (giống LAB12): plugin mặc định của Maven 3.8.7 (3.1)
+                 không hiểu <maven.compiler.release> và mặc định về source/target 1.5 mà JDK 17 đã bỏ.
+                 Ghim compiler plugin 3.11.0 để build được với release 17 trên VM Linux. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>
