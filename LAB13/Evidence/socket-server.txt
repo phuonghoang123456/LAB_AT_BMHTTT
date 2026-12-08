@@ -1,0 +1,9 @@
+SERVER: dang nghe cong TCP 12345 ...
+Client ket noi tu /127.0.0.1:56052 | khoa AES (van tay) = DE26B8C468ED2F28
+ Ciphertext nhan duoc: /V3LtebKCvbfPvnkhde6WG1izG5IrlM09224p3vlHuZ1OsS3JYSItmggAA==
+ Plaintext giai ma    : Xin chao Lab 13
+Client da ngat ket noi. Cho client moi...
+Client ket noi tu /127.0.0.1:56706 | khoa AES (van tay) = 10C0F5F085104B8B
+ Ciphertext nhan duoc: +p2H5m+4U7JtbZbZDBXdv8ihCFw/yTSTp3XgBzDq+uCe3eX5B+rNXU+p
+ Plaintext giai ma    : Xin chao lan 2
+Client da ngat ket noi. Cho client moi...

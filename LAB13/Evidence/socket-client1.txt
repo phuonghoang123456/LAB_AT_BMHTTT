@@ -1,0 +1,3 @@
+CLIENT: da ket noi 127.0.0.1:12345 | khoa AES (van tay) = DE26B8C468ED2F28
+Nhap thong diep (exit de thoat):  Da gui ciphertext: /V3LtebKCvbfPvnkhde6WG1izG5IrlM09224p3vlHuZ1OsS3JYSItmggAA==
+Nhap thong diep (exit de thoat): CLIENT: da ngat ket noi.
