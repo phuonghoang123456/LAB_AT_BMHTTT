@@ -1,184 +1,56 @@
-# LAB 4 - KHẢO SÁT VÀ ĐÁNH GIÁ BỀ MẶT MẠNG BẰNG NMAP
+# BÁO CÁO THỰC HÀNH LAB 4: KHẢO SÁT, GIÁM SÁT VÀ ĐÁNH GIÁ BỀ MẶT MẠNG BẰNG NMAP
 
-## 1. Thông tin sinh viên
+## 1. THÔNG TIN SINH VIÊN
+* **Họ và tên:** Hoàng Quang Phương
+* **Mã số sinh viên (MSSV):** 1150080112
+* **Lớp / Học phần:** An toàn hệ thống thông tin
+* **Tên bài thực hành:** Khảo sát và đánh giá bề mặt mạng bằng Nmap
 
-- **Họ tên:** <Hoàng Quang Phương>
-- **MSSV:** <1150080112>
-- **Môn học:** An toàn hệ thống thông tin
-- **Lab:** LAB 4 - Khảo sát và đánh giá bề mặt mạng bằng Nmap
+---
 
-## 2. Môi trường thực hành
+## 2. PHIÊN BẢN MÔI TRƯỜNG THỰC HÀNH THỰC TẾ
+* **Phần mềm ảo hóa:** VMware Workstation 17.x Pro
+* **Máy quét (Attacker/Scanner):**
+  * Hệ điều hành: Kali Linux 2026.2 (64-bit)
+  * Kernel: `Linux dbad51fa0e33 6.18.44 #1 SMP x86_64 GNU/Linux`
+  * Công cụ: Nmap version 7.99, xsltproc, grep
+  * Địa chỉ IP thực tế: `192.168.83.131/24` (Interface `eth0`)
+* **Máy mục tiêu chính (Target 1):**
+  * Hệ điều hành: Metasploitable 2 (Linux kernel 2.6.24-16-server)
+  * Tài khoản mặc định: `msfadmin` / `msfadmin`
+  * Địa chỉ IP thực tế: `192.168.83.132/24` (Interface `eth0`, MAC: `00:0C:29:3E:BC:7B`)
+* **Máy mục tiêu phụ (Target 2):**
+  * Hệ điều hành: Windows 10 x64 (Build 19045.3803)
+  * Địa chỉ IP: `172.16.16.11` (Adapter Ethernet0)
+* **Dải mạng phân tích:** `192.168.83.0/24` (Chế độ mạng cách ly Host-Only / VMnet)
 
-- **Host OS:** Windows 11
-- **Hypervisor:** VirtualBox
-- **Kali Linux:** máy quét
-- **Metasploitable 2:** máy mục tiêu
-- **Windows 11 VM:** máy đối chiếu/hardening
-- **Network:** VirtualBox Host-Only `192.168.56.0/24`
-- **Nmap:** 7.99
+---
 
-IP trong môi trường lab:
+## 3. CÁCH DỰNG VÀ THIẾT LẬP MÔI TRƯỜNG
+1. **Thiết lập mạng ảo:**
+   * Mở VMware Workstation, cấu hình máy Kali Linux và Metasploitable 2 dùng chung card mạng nội bộ để nhận dải IP `192.168.83.0/24`.
+2. **Khởi tạo máy ảo mục tiêu:**
+   * Nhập (Import) tệp cấu hình máy ảo `Metasploitable.vmx` vào VMware Workstation.
+   * Khi VMware hiển thị thông báo hộp thoại *"This virtual machine might have been moved or copied"*, chọn **`I Copied It`** để hệ thống tự động sinh MAC address mới và tránh xung đột mạng.
+3. **Xác định IP và kiểm tra kết nối:**
+   * Trên Kali Linux kiểm tra IP bằng `ip -br addr` (IP: `192.168.83.131`).
+   * Trên Metasploitable 2 đăng nhập `msfadmin`/`msfadmin` và kiểm tra IP bằng lệnh `ifconfig` (IP: `192.168.83.132`).
+   * Kiểm tra thông mạng bằng lệnh `ping -c 4 192.168.83.132` từ Kali (kết quả đạt `0% packet loss`).
 
-```text
-Kali Linux       : 192.168.56.103
-Metasploitable 2 : 192.168.56.101
-Windows 11 VM    : 192.168.56.102
-```
+---
 
-Metasploitable 2 chỉ sử dụng Host-Only, không dùng Bridged Adapter.
+## 4. CÁC TÌNH HUỐNG ĐÃ THỰC HIỆN VÀ KẾT QUẢ
 
-## 3. Cách dựng môi trường
+| STT | Tình huống / Kịch bản thực hiện | Câu lệnh thực tế trên Kali | Kết quả ghi nhận | Đánh giá |
+| :---: | :--- | :--- | :--- | :---: |
+| 1 | **Host Discovery** (Dò tìm thiết bị hoạt động) | `sudo nmap -sn 192.168.83.0/24` | Phát hiện 4 host đang sống (`.1`, `.131`, `.132`, `.254`) qua ARP Ping. | **PASS** |
+| 2 | **TCP SYN Scan** (Quét cổng bán mở) | `sudo nmap -sS 192.168.83.132` | Phát hiện 23 cổng mở (open), 977 cổng đóng (closed với cờ RST), 0 cổng filtered trong 4.81 giây. | **PASS** |
+| 3 | **Quét cờ dị thường** (FIN, Xmas, NULL) | `sudo nmap -sF/sX/sN 192.168.83.132` | Các cổng mở trả về `open\|filtered` đúng theo quy tắc RFC 793 trên nền tảng Linux. | **PASS** |
+| 4 | **ACK Scan** (Kiểm tra bộ lọc Firewall) | `sudo nmap -sA 192.168.83.132` | Trả về `unfiltered` cho toàn bộ các cổng, chứng minh không có Firewall chặn gói ACK. | **PASS** |
+| 5 | **UDP Scan** (Quét UDP có kiểm soát) | `sudo nmap -sU --top-ports 20 192.168.83.132` | Hoàn thành quét 20 cổng UDP thông dụng (DNS, NTP, SNMP...). | **PASS** |
+| 6 | **Dò phiên bản & OS** (Service/OS Detection) | `sudo nmap -sV -O 192.168.83.132` | Nhận diện chính xác phiên bản vsftpd 2.3.4, OpenSSH 4.7p1, Apache 2.2.8 và Linux kernel 2.6.x. | **PASS** |
+| 7 | **Kiểm tra NSE Script** (MS17-010 & SMB) | `sudo nmap -p 445 --script smb-vuln-ms17-010 192.168.83.132` | Cổng 445 mở nhưng script không kích hoạt cảnh báo do hệ thống chạy Samba trên Linux, không bị ảnh hưởng bởi lỗi của Windows. | **PASS** |
+| 8 | **Xuất dữ liệu & Tạo báo cáo HTML** | `nmap ... -oN ketqua.txt -oX ketqua.xml`<br>`xsltproc ketqua.xml -o baocao.html` | Chuyển đổi thành công tệp XML thành giao diện web `baocao.html` và hiển thị trên Firefox. | **PASS** |
+| 9 | **Thử nghiệm Hardening** (Trước/Sau phòng thủ) | `sudo /etc/init.d/apache2 stop` trên đích & quét lại `-sV -p 80` | Cổng 80 chuyển từ `open` sang `closed`, chứng minh việc thu hẹp bề mặt tấn công thành công. | **PASS** |
 
-1. Tạo 3 VM: Kali, Metasploitable 2 và Windows 11.
-2. Tạo VirtualBox Host-Only Network `192.168.56.0/24`.
-3. Gắn các VM vào cùng mạng Host-Only.
-4. Kiểm tra IP bằng `ip -br addr`, `ifconfig`, `ipconfig`.
-5. Ping kiểm tra kết nối giữa các VM.
-6. Tạo snapshot `Before-LAB4`.
-7. NAT chỉ được sử dụng tạm thời khi cần cài/cập nhật phần mềm.
-
-## 4. Các tình huống đã thực hiện
-
-| Nội dung | Kết quả |
-|---|---|
-| Host Discovery `-sn` | PASS |
-| TCP Connect `-sT` | PASS |
-| SYN Scan `-sS` | PASS |
-| FIN Scan `-sF` | PASS |
-| Xmas Scan `-sX` | PASS |
-| NULL Scan `-sN` | PASS |
-| ACK Scan `-sA` | PASS |
-| UDP Scan `-sU` | PASS |
-| Version Detection `-sV` | PASS |
-| OS Detection `-O` | PASS |
-| Aggressive Scan `-A` | PASS |
-| SMB NSE | PASS |
-| MS17-010 NSE | PASS |
-| Export kết quả | PASS |
-| Before/After Hardening | PASS |
-
-> PASS nghĩa là tình huống được thực hiện thành công và có output hợp lệ, không đồng nghĩa mục tiêu có hoặc không có lỗ hổng.
-
-## 5. Kết quả chính
-
-Host Discovery phát hiện **5 host đang hoạt động** trong mạng Host-Only.
-
-TCP Connect scan trên Metasploitable 2:
-
-```text
-Open     : 23
-Closed   : 977
-Filtered : 0
-```
-
-Một số dịch vụ được phát hiện:
-
-```text
-21/tcp   ftp
-22/tcp   ssh
-23/tcp   telnet
-80/tcp   http
-445/tcp  microsoft-ds
-3306/tcp mysql
-5432/tcp postgresql
-5900/tcp vnc
-```
-
-FIN/Xmas/NULL scan có thể trả về `open|filtered`; trạng thái này không được xem là chắc chắn `open`.
-
-ACK scan chủ yếu dùng để quan sát filtering; `unfiltered` không đồng nghĩa với cổng mở.
-
-## 6. Before / After Hardening
-
-Windows VM:
-
-```text
-192.168.56.102
-```
-
-Quét trước hardening:
-
-```bash
-sudo nmap -sV 192.168.56.102 -oN window_before.txt
-```
-
-Sau khi thay đổi Windows Defender Firewall:
-
-```bash
-sudo nmap -sV 192.168.56.102 -oN windows_after.txt
-```
-
-Hai kết quả được dùng để so sánh sự thay đổi trạng thái cổng/dịch vụ trước và sau hardening.
-
-## 7. Cấu trúc repository
-
-```text
-LAB4/
-├── README.md
-├── evidence_sha256.csv
-├── report/
-│   └── BaoCao_LAB4.docx
-├── evidence/
-│   └── các ảnh chụp quá trình thực hành
-└── outputs/
-    ├── host_discovery.txt
-    ├── tcp_connect.txt
-    ├── syn_scan.txt
-    ├── fin_scan.txt
-    ├── xmas_scan.txt
-    ├── null_scan.txt
-    ├── ack_scan.txt
-    ├── udp_scan.txt
-    ├── service_version.txt
-    ├── os_detection.txt
-    ├── aggressive_scan.txt
-    ├── smb_os_discovery.txt
-    ├── ms17_010.txt
-    ├── window_before.txt
-    ├── windows_after.txt
-    ├── metasploitable_full.nmap
-    ├── metasploitable_full.xml
-    └── metasploitable_full.gnmap
-```
-
-## 8. Evidence và SHA-256
-
-Các output được làm sạch trước khi đưa vào repository.
-
-`evidence_sha256.csv` lưu SHA-256 của các file trong `outputs/` để kiểm tra tính toàn vẹn.
-
-Không upload:
-
-- mật khẩu, token/API key, cookie/session;
-- email hoặc dữ liệu cá nhân thật;
-- public IP hoặc thông tin hệ thống thật;
-- installer, `.exe`, `.msi`;
-- file VM `.vdi`, `.vmdk`, `.iso`;
-- file bị Defender quarantine.
-
-## 9. Lỗi gặp phải và cách khắc phục
-
-### Metasploitable dùng nhầm ổ `.vdi`
-Khắc phục bằng cách bỏ ổ `.vdi` và gắn đúng file `Metasploitable.vmdk`.
-
-### Sai đường dẫn output
-Ban đầu dùng `/LAB4_outputs/...` nên Nmap báo không tìm thấy thư mục.  
-Khắc phục bằng cách sử dụng `~/LAB4_outputs/`.
-
-### VirtualBox Drag & Drop timeout
-Drag & Drop báo `VERR_TIMEOUT`.  
-Khắc phục bằng VirtualBox Shared Folder `/media/sf_outputs`.
-
-## 10. Phạm vi an toàn
-
-Toàn bộ thao tác quét chỉ thực hiện trên các VM do sinh viên tự dựng trong mạng Host-Only.
-
-Không quét hệ thống bên ngoài lab.
-
-Nếu repo có `local_load_test.py`, giữ nguyên mục tiêu:
-
-```text
-127.0.0.1:8080
-```
-
-Không thực hiện mail bomb, DDoS, spoofing hoặc MITM chủ động trên mạng bên ngoài VM lab.
+---
