@@ -1,0 +1,46 @@
+===== VERIFY LAB 5 - Ham bam, chung chi X.509, BCrypt =====
+Thoi gian: 2026-12-08T06:37:37.529438333
+[PASS] MD5(abc) dung gia tri chuan | 900150983cd24fb0d6963f7d28e17f72
+[PASS] MD5(abc) dai 32 ky tu HEX
+[PASS] MD5(rong) dung gia tri chuan | d41d8cd98f00b204e9800998ecf8427e
+[PASS] SHA-1(abc) dung gia tri chuan | a9993e364706816aba3e25717850c26c9cd0d89d
+[PASS] SHA-1(abc) dai 40 ky tu HEX
+[PASS] SHA-256(abc) dung gia tri chuan | ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+[PASS] SHA-256(abc) dai 64 ky tu HEX
+[PASS] SHA-512(abc) bat dau ddaf35a193617aba | ddaf35a193617aba
+[PASS] SHA-512(abc) dai 128 ky tu HEX
+[PASS] Hieu ung tuyet lo: MD5(abc) != MD5(abd) | 4911e516e5aa21d327512e0c8b197616
+[PASS] Hieu ung tuyet lo: SHA-256(abc) != SHA-256(abd)
+[PASS] Van ban tieng Viet co dau: SHA-256 dai 64
+[PASS] HashUtil.hashFile giong hashText (SHA-256)
+[PASS] File hash hopdong.txt dai 64 ky tu HEX | b4ec0e76b621ad4ac438ead1a74b56a6e9031f11ba59e92eb972d8792e68f21e
+[PASS] File hash bang sha256sum (HashUtil.hashFile)
+[PASS] Save Hash tao tep .sha256 canh tep goc | /tmp/hopdong-verify-7578558437950343604.txt.sha256
+[PASS] Verify MATCH khi tep nguyen ven
+[PASS] Verify MISMATCH khi sua 10.000.000 -> 90.000.000
+[PASS] Verify MATCH lai khi sua tra ve nhu cu
+[PASS] Chung chi tu kiem tra chu ky dung (verify)
+[PASS] Chung chi CN = lab5.local | C=VN,ST=Ho Chi Minh,L=Ho Chi Minh,OU=Khoa CNTT,O=Truong Dai hoc,CN=lab5.local
+[PASS] Issuer = Subject (tu ky)
+[PASS] Thuat toan ky SHA256withRSA | SHA256withRSA
+[PASS] Khoa cong khai RSA 2048 bit | RSA
+[PASS] Han chung chi 365 ngay | 365 ngay
+[PASS] PEM bat dau -----BEGIN CERTIFICATE-----
+[PASS] PEM ket thuc -----END CERTIFICATE-----
+[PASS] Fingerprint SHA-256 dai 64 ky tu HEX | 562deaec5b4fb7f503feda554e76f358a49d5bfc5f136e017d741fdf648313d8
+[PASS] Serial > 0 | ec293df56a98145c
+[PASS] De trong CN bi tu choi
+[PASS] C sai dinh dang (3 ky tu) bi tu choi
+[PASS] BCrypt hash dai 60 ky tu | $2a$12$uV8IaFiAhw31iYtTBqgFzuIdXTpZ.Ue/VNWejVFAGyzDWCPySD1Ki
+[PASS] BCrypt hash bat dau $2a$12$ | $2a$12$
+[PASS] Cung mat khau, 2 lan bam cho 2 chuoi khac nhau (salt moi)
+[PASS] Verify dung ca 2 hash
+[PASS] Verify sai mat khau -> SAI
+[PASS] Mat khau < 8 ky tu bi tu choi
+[PASS] Chuoi hash khong hop le bi tu choi
+[PASS] SQL Test Connection thanh cong (cong 14333) | Kết nối thành công: Microsoft SQL Server 16.00.4315 - database LAB5_HamBam
+[PASS] SQL insert + doc lai HashHistory | 2 dong
+[PASS] SQL Register (UserDao) thanh cong | verifylab_1796711862958
+[PASS] SQL Login sai mat khau -> false
+[PASS] SQL insert CertificateHistory | (Đã lưu thông tin chứng chỉ vào SQL Server)
+===== KET QUA: PASS 43 / FAIL 0 =====
